@@ -1,3 +1,4 @@
+import HomeHero from "@/components/HomeHero";
 import RevealSection from "@/components/RevealSection";
 import ProjectCards from "@/components/ProjectCards";
 import SiteFooter from "@/components/SiteFooter";
@@ -56,22 +57,7 @@ const projects = [
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <h1 className="hero__name">
-          <span>Danny</span> <span>Le</span>
-        </h1>
-        <div className="hero__foot">
-          <div className="hero__links">
-            <a href="/MyResume.pdf" target="_blank" rel="noopener noreferrer" className="link">Resume</a>
-            <a href="https://github.com/danny-tle" target="_blank" rel="noopener noreferrer" className="link">GitHub</a>
-            <a href="https://www.linkedin.com/in/dannyle4/" target="_blank" rel="noopener noreferrer" className="link">LinkedIn</a>
-          </div>
-          <a href="#experience" className="scroll-cue">
-            <span className="scroll-cue__square" aria-hidden="true" />
-            scroll
-          </a>
-        </div>
-      </section>
+      <HomeHero />
 
       <div className="content">
         <section className="section" id="experience">
@@ -104,6 +90,39 @@ export default function Home() {
             </h2>
           </RevealSection>
           <ProjectCards projects={projects} />
+        </section>
+
+        <section className="section" id="about">
+          <RevealSection className="section__label">
+            <h2 className="section-heading">
+              <span className="marker marker--blue" aria-hidden="true" />
+              About
+            </h2>
+          </RevealSection>
+          <RevealSection delay={100}>
+            <div className="about">
+              <p className="about__text">
+                I am currently a Computer Science major, aiming for my Mathematics minor at the
+                University of Utah. I have a passion for web/app development, UI/UX design, with
+                backgrounds in Human Centered Design, Computer Vision, &amp; Data Wrangling.
+              </p>
+              <p className="about__text">
+                There is much more I have to learn. I am always looking for opportunities to expand my
+                skills and grow.{" "}
+                <a href="mailto:dannyle4.contact@gmail.com" className="link link--on">
+                  You can connect with me at the following:
+                </a>
+              </p>
+              <div className="icons">
+                <a href="https://github.com/danny-tle" target="_blank" rel="noopener noreferrer" className="icon-link">
+                  <img src="/github.svg" alt="GitHub" width={24} height={24} />
+                </a>
+                <a href="https://www.linkedin.com/in/dannyle4/" target="_blank" rel="noopener noreferrer" className="icon-link">
+                  <img src="/linkedin.svg" alt="LinkedIn" width={24} height={24} />
+                </a>
+              </div>
+            </div>
+          </RevealSection>
         </section>
 
         <SiteFooter />

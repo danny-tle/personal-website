@@ -113,7 +113,7 @@ a {
     right: 0;
     z-index: 50;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     padding: var(--edge);
     pointer-events: none;
@@ -155,16 +155,12 @@ a {
 .mark:hover .mark__squares span:nth-child(4) { transform: perspective(80px) rotateY(-180deg); transition-delay: 180ms; }
 
 .mark__name {
-    max-width: 0;
-    overflow: hidden;
+    transition: opacity 300ms var(--ease);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     white-space: nowrap;
-    opacity: 0;
-    transition: max-width 600ms var(--ease), opacity 400ms var(--ease);
-}
-
-.site-header.show-name .mark__name {
-    max-width: 8rem;
-    opacity: 1;
 }
 
 /* below wide-desktop widths the header scrolls away with the page
@@ -175,58 +171,375 @@ a {
     }
 }
 
-.nav__list {
+.menu {
+    display: flex;
+    align-items: center;
+    height: 3rem;
+    padding: 0 1.4rem 0 1.4rem;
+    border-radius: 999px;
+    background: #f4f4f2;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: padding 600ms var(--ease), box-shadow 500ms var(--ease),
+        background-color 500ms var(--ease), border-color 500ms var(--ease);
+}
+
+.menu.is-open {
+    padding-left: 0.55rem;
+}
+
+.menu__toggle {
+    max-width: 10rem;
+}
+
+/* ── Top of page: links stacked vertically; the pill is hidden ── */
+.menu-wrap {
     position: relative;
+}
+
+.menu-wrap > .menu {
+    transform-origin: right center;
+    transition: padding 600ms var(--ease), box-shadow 500ms var(--ease),
+        opacity 400ms var(--ease) 260ms, transform 600ms var(--ease) 260ms;
+}
+
+.menu-wrap.is-top > .menu {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+    transition-delay: 0ms;
+}
+
+.stack {
+    position: absolute;
+    top: 0.5rem;
+    right: -0.95rem; /* keep the words flush with the page edge */
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 0.15rem;
-    list-style: none;
     margin: 0;
-    padding: 0.3rem;
-    border-radius: 0.65rem;
-    background: rgba(242, 242, 242, 0.9);
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    pointer-events: none;
 }
 
-.nav__pill {
-    position: absolute;
-    right: 0;
-    top: 0;
-    border-radius: 0.5rem;
-    background: var(--black);
-    transition: transform 450ms var(--ease), width 450ms var(--ease), height 450ms var(--ease),
-        opacity 250ms ease;
-    z-index: 0;
+/* scrolled: each word slides up into the pill and fades, bottom one first */
+.stack .menu__link {
+    opacity: 0;
+    transform: translateY(calc(var(--i) * -2.3rem)) scale(0.9);
+    transition: opacity 300ms var(--ease) calc((3 - var(--i)) * 50ms),
+        transform 550ms var(--ease) calc((3 - var(--i)) * 50ms),
+        background-color 250ms var(--ease), color 250ms var(--ease);
 }
 
-.nav__link {
+/* back at the top: they drop back down one by one */
+.menu-wrap.is-top .stack {
+    pointer-events: auto;
+}
+
+.menu-wrap.is-top .stack .menu__link {
+    opacity: 1;
+    transform: none;
+    transition: opacity 400ms var(--ease) calc(var(--i) * 60ms),
+        transform 650ms var(--ease) calc(var(--i) * 60ms),
+        background-color 250ms var(--ease), color 250ms var(--ease);
+}
+
+/* Open menu: the links drop down below the pill in a vertical list. */
+.menu {
     position: relative;
-    z-index: 1;
+}
+
+.menu__links-wrap,
+.menu.is-open .menu__links-wrap {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    width: max-content;
+    min-width: 100%;
+    grid-template-columns: 1fr;
+    grid-template-rows: 0fr;
+    border-radius: 1.25rem;
+    background: #f4f4f2;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: grid-template-rows 550ms var(--ease), opacity 300ms var(--ease);
+}
+
+.menu.is-open .menu__links-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.menu__links,
+.menu.is-open .menu__links {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    min-height: 0;
+    padding: 0 1.25rem;
+}
+
+.menu__links li {
+    padding: 0.15rem 0;
+}
+
+.menu__links li:first-child {
+    padding-top: 0.7rem;
+}
+
+.menu__links li:last-child {
+    padding-bottom: 0.7rem;
+}
+
+.menu__links,
+.menu.is-open .menu__links {
+    padding: 0 0.6rem;
+}
+
+
+
+.menu-wrap .menu.is-open {
+    padding-left: 1.4rem;
+}
+
+.menu .menu__link {
+    transform: translateY(-6px);
+}
+
+.menu.is-open .menu__link {
+    transform: none;
+}
+
+/* keep the name level with the closed pill while the pill grows */
+.site-header {
+    align-items: flex-start;
+}
+
+.site-header .mark {
+    min-height: 3rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.75rem;
-    border-radius: 0.5rem;
-    color: var(--black);
-    transition: color 300ms var(--ease);
 }
 
-.nav__link--quiet {
-    color: var(--stone);
+@media (max-width: 760px) {
+    .site-header .mark {
+        min-height: 2.6rem;
+    }
 }
 
-.nav__link.is-lit {
-    color: var(--white);
+/* One shape: the pill itself grows downward into the list. */
+.menu-wrap .menu {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    border-radius: 1.5rem;
 }
 
-.nav__arrow {
+.menu-wrap .menu__toggle {
+    order: -1;
+    height: 3rem;
+    justify-content: space-between;
+}
+
+.menu-wrap .menu__links-wrap,
+.menu-wrap .menu.is-open .menu__links-wrap {
+    position: static;
+    width: auto;
+    min-width: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.menu-wrap .menu__links,
+.menu-wrap .menu.is-open .menu__links {
+    padding: 0;
+    margin-right: -0.95rem;
+}
+
+.menu-wrap .menu__links li:first-child {
+    padding-top: 0.1rem;
+}
+
+.menu-wrap .menu__links li:last-child {
+    padding-bottom: 0.9rem;
+}
+
+.menu-wrap .menu.is-open {
+    padding-left: 1.4rem;
+}
+
+.menu:hover {
+    box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* the links slide out sideways by animating the grid column from 0 to its width */
+.menu__links-wrap {
+    display: grid;
+    grid-template-columns: 0fr;
+    transition: grid-template-columns 650ms var(--ease);
+}
+
+.menu.is-open .menu__links-wrap {
+    grid-template-columns: 1fr;
+}
+
+.menu__links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.menu.is-open .menu__links {
+    padding-right: 0.9rem;
+}
+
+.menu__link {
+    position: relative;
     display: inline-block;
-    font-size: 0.8em;
-    transition: transform 400ms var(--ease);
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity 350ms var(--ease), transform 500ms var(--ease),
+        background-color 250ms var(--ease), color 250ms var(--ease);
 }
 
-.nav__link:hover .nav__arrow {
-    transform: translate(2px, -2px);
+.menu.is-open .menu__link {
+    opacity: 1;
+    transform: none;
+}
+
+/* hover: a black highlight behind the word */
+.menu__link:hover,
+.menu__link:focus-visible {
+    background-color: var(--black);
+    color: var(--white);
+    outline: none;
+}
+
+.menu__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+/* MENU / CLOSE swap by sliding vertically */
+.menu__label {
+    position: relative;
+    display: inline-grid;
+    overflow: hidden;
+    height: 1.3em;
+    line-height: 1.3em;
+}
+
+.menu__label > span {
+    grid-area: 1 / 1;
+    transition: transform 500ms var(--ease);
+}
+
+.menu__label > span + span {
+    transform: translateY(110%);
+}
+
+.menu.is-open .menu__label > span:first-child {
+    transform: translateY(-110%);
+}
+
+.menu.is-open .menu__label > span + span {
+    transform: none;
+}
+
+/* two lines that cross into a wide X */
+.menu__icon {
+    position: relative;
+    width: 1.6rem;
+    height: 0.6rem;
+}
+
+.menu__icon span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.25px;
+    background: currentColor;
+    transition: transform 550ms var(--ease), top 550ms var(--ease);
+}
+
+.menu__icon span:first-child {
+    top: 0;
+}
+
+.menu__icon span:last-child {
+    top: calc(100% - 1.25px);
+}
+
+.menu.is-open .menu__icon span:first-child {
+    top: calc(50% - 0.6px);
+    transform: rotate(20deg);
+}
+
+.menu.is-open .menu__icon span:last-child {
+    top: calc(50% - 0.6px);
+    transform: rotate(-20deg);
+}
+
+@media (max-width: 760px) {
+    .menu {
+        height: 2.6rem;
+        padding: 0 1rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+    }
+
+    .menu__toggle {
+        gap: 0.7rem;
+    }
+
+    .menu-wrap .menu {
+        border-radius: 1.3rem;
+    }
+
+    .menu-wrap .menu__toggle {
+        height: 2.6rem;
+    }
+
+    .menu-wrap .menu.is-open {
+        padding-left: 1rem;
+    }
+
+    .menu__ext {
+        display: none;
+    }
+
+    .stack {
+        display: none;
+    }
 }
 
 /* ─────────────────────────────────────────────
@@ -349,6 +662,88 @@ a {
 }
 
 /* ─────────────────────────────────────────────
+   Home hero: a lean two-line title with small meta in the corners
+   ───────────────────────────────────────────── */
+.home-hero {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 0 var(--edge) var(--edge);
+}
+
+.title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 7rem;
+    font-size: clamp(3rem, 10.5vw, 10rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.title__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+}
+
+.title__line--right {
+    text-align: right;
+}
+
+.title__line > span {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: line-up 1200ms var(--ease) forwards;
+}
+
+.title__line--right > span {
+    animation-delay: 140ms;
+}
+
+@keyframes line-up {
+    to {
+        transform: none;
+    }
+}
+
+.hero-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fade 900ms var(--ease) 700ms forwards;
+}
+
+.hero-meta__scroll {
+    justify-self: end;
+    display: inline-flex;
+    gap: 0.4rem;
+}
+
+.hero-meta__scroll span {
+    display: inline-block;
+    animation: nudge 2s var(--ease) infinite;
+}
+
+@keyframes nudge {
+    0%, 100% { transform: translateY(-1px); }
+    50% { transform: translateY(2px); }
+}
+
+/* ─────────────────────────────────────────────
    Content sections: sticky label left, content right
    ───────────────────────────────────────────── */
 .content {
@@ -358,6 +753,7 @@ a {
 }
 
 .section {
+    scroll-margin-top: 4rem;
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -599,6 +995,60 @@ a {
     min-height: 52vh;
 }
 
+.about {
+    padding: 1rem 0 1.75rem;
+    border-top: 1px solid var(--g-4);
+}
+
+.about__text {
+    max-width: 38rem;
+    font-size: 0.975rem;
+    line-height: 1.65;
+    color: var(--ink);
+}
+
+.about__text a {
+    color: var(--black);
+    font-weight: 500;
+}
+
+.about__text + .about__text {
+    margin-top: 0.9rem;
+}
+
+.list--links .row--link {
+    grid-template-columns: 9rem 1fr auto;
+    align-items: baseline;
+    color: inherit;
+    text-decoration: none;
+}
+
+.list--links .row--link .row__when {
+    order: 0;
+}
+
+.row__arrow {
+    font-size: 0.85rem;
+    color: var(--g-3);
+    transition: transform 400ms var(--ease), color 300ms var(--ease);
+}
+
+.row--link:hover .row__arrow {
+    color: var(--black);
+    transform: translate(3px, -3px);
+}
+
+.row--link:hover .row__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+    .list--links .row--link {
+        grid-template-columns: 5.5rem 1fr auto;
+    }
+}
+
 .about-text {
     max-width: 36rem;
     font-size: 1.05rem;
@@ -618,7 +1068,7 @@ a {
 .icons {
     display: flex;
     gap: 1.25rem;
-    margin-top: 2.5rem;
+    margin-top: 1.5rem;
 }
 
 .icon-link {

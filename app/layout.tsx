@@ -6,7 +6,8 @@ import SiteHeader from "@/components/SiteHeader";
 
 const radio = Radio_Canada({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
