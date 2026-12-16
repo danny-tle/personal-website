@@ -1,75 +1,81 @@
 "use client";
 
-import React, { useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+
+const links = [
+  { key: "home", href: "/", label: "home" },
+  { key: "about", href: "/about", label: "about" },
+  { key: "resume", href: "/MyResume.pdf", label: "resume", external: true },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const activeKey = links.find((l) => !l.external && l.href === pathname)?.key;
   const [hovered, setHovered] = useState<string | undefined>();
-  
-  const activeUnderlineStyle = {
-  textDecoration: "underline",
-  textUnderlineOffset: "0.35em",
-  textDecorationThickness: "2px",
-  textDecorationColor: "#1e3a8a",
-};
+  const [pill, setPill] = useState({ y: 0, w: 0, h: 0, visible: false });
+  const refs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
-  const itemBase = "text-right px-3 py-1 rounded-md transition-colors duration-150";
-  const itemHover = "bg-black text-white";
-  const itemNormal = "text-black";
+  // The black highlight sits on the current page and glides to whatever is hovered.
+  const target = hovered ?? activeKey;
 
-  const itemActive = "bg-black text-white";
+  const measure = useCallback(() => {
+    const el = target ? refs.current[target] : null;
+    if (!el) {
+      setPill((p) => ({ ...p, visible: false }));
+      return;
+    }
+    setPill({ y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, visible: true });
+  }, [target]);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure).catch(() => {});
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
 
   return (
-    <ul
-      className="flex flex-col justify-end gap-1"
-      onMouseLeave={() => setHovered(undefined)}
-    >
-      <li
-        className={`${itemBase} ${
-          pathname === "/" || hovered === "home" ? itemActive : itemNormal
-        }`}
-        onMouseEnter={() => setHovered("home")}
-      >
-        <a href="/">home</a>
-      </li>
-
-      <li
-        className={`${itemBase} ${
-          pathname === "/about" || hovered === "about" ? itemActive : itemNormal
-        }`}
-        onMouseEnter={() => setHovered("about")}
-      >
-        <a href="/about">about</a>
-      </li>
-
-
-      <li
-        className={`${itemBase} flex items-center justify-end gap-2 ${
-          pathname === "/resume" || hovered === "resume" ? itemActive : "text-mygray"
-        }`}
-        onMouseEnter={() => setHovered("resume")}
-      >
-        <a
-          href="/MyResume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center"
-        >
-          <span className="text-right pr-1">resume</span>
-          <img
-            src="/resume.svg"
-            alt="Download resume"
-            className="w-5 h-5 transition-filter duration-150"
-            style={{
-              filter:
-                hovered === "resume" || pathname === "/resume"
-                  ? "none"
-                  : "grayscale(100%) brightness(0) invert(0.7)",
-            }}
-          />
-        </a>
-      </li>
-    </ul>
+    <nav aria-label="Primary">
+      <ul className="nav__list" onMouseLeave={() => setHovered(undefined)}>
+        <span
+          className="nav__pill"
+          aria-hidden="true"
+          style={{
+            width: pill.w,
+            height: pill.h,
+            transform: `translateY(${pill.y}px)`,
+            opacity: pill.visible ? 1 : 0,
+          }}
+        />
+        {links.map((l) => {
+          const lit = target === l.key;
+          const props = {
+            ref: (el: HTMLAnchorElement | null) => {
+              refs.current[l.key] = el;
+            },
+            className: `nav__link ${l.external ? "nav__link--quiet" : ""} ${lit ? "is-lit" : ""}`,
+            onMouseEnter: () => setHovered(l.key),
+            onFocus: () => setHovered(l.key),
+            onBlur: () => setHovered(undefined),
+          };
+          return (
+            <li key={l.key}>
+              {l.external ? (
+                <a href={l.href} target="_blank" rel="noopener noreferrer" {...props}>
+                  {l.label}
+                  <span className="nav__arrow" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <Link href={l.href} aria-current={activeKey === l.key ? "page" : undefined} {...props}>
+                  {l.label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

@@ -1,40 +1,47 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface RevealSectionProps {
   children: React.ReactNode;
+  /** extra delay in ms once the element scrolls into view */
   delay?: number;
+  className?: string;
 }
 
-export default function RevealSection({ children, delay = 0 }: RevealSectionProps) {
+/**
+ * Fades, lifts and un-blurs its children the first time they scroll into view.
+ * Reduced-motion users get the content immediately (handled in globals.css).
+ */
+export default function RevealSection({ children, delay = 0, className = "" }: RevealSectionProps) {
+  const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const [prefersReduced, setPrefersReduced] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) {
-      setPrefersReduced(true);
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
       setVisible(true);
       return;
     }
-    const t = window.setTimeout(() => setVisible(true), 80 + delay);
-    return () => clearTimeout(t);
-  }, [delay]);
-
-  if (prefersReduced) {
-    return <div>{children}</div>;
-  }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(12px)",
-        filter: visible ? "blur(0px)" : "blur(8px)",
-        transition: "opacity 700ms ease-out, transform 700ms ease-out, filter 700ms ease-out",
-        willChange: "opacity, transform, filter",
-      }}
+      ref={ref}
+      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>

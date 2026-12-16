@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { Radio_Canada } from "next/font/google";
 import "./globals.css";
 import Snow from "@/components/Rain";
+import SiteHeader from "@/components/SiteHeader";
 
 const radio = Radio_Canada({
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -23,11 +24,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${radio.className} min-h-screen bg-white`}>
+      <body className={`${radio.className} min-h-screen`}>
         <Snow />
-        <main className="relative mx-auto max-w-2xl px-6 py-16" style={{ zIndex: 1 }}>
-          {children}
-        </main>
+        <div className="column">
+          {/* The header lives in the layout so the nav pill can glide between pages */}
+          <SiteHeader />
+          <main>{children}</main>
+        </div>
       </body>
     </html>
   );
