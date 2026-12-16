@@ -1,11 +1,12 @@
 import RevealSection from "@/components/RevealSection";
-import ProjectList from "@/components/ProjectList";
+import ProjectCards from "@/components/ProjectCards";
 import SiteFooter from "@/components/SiteFooter";
 
 const experience = [
   {
     title: <>built the production marketing site and toast pos integration for Sapa Investment Group</>,
-    meta: "summer 2026 · next.js, react, vercel",
+    when: "summer 2026",
+    meta: "next.js, react, vercel",
   },
   {
     title: (
@@ -17,7 +18,8 @@ const experience = [
         at University of Utah
       </>
     ),
-    meta: "spring 2026 · adobe express",
+    when: "spring 2026",
+    meta: "adobe express",
   },
 ];
 
@@ -25,6 +27,7 @@ const projects = [
   {
     title: "WeNav",
     award: "Sandia Choice Award",
+    featured: true,
     tech: "Flutter, Dart, Next.js, React, TypeScript, Vercel",
     desc: "Safety-focused walking app connecting users with caregivers, built as a multi-semester capstone with a 5-person team and winner of the Sandia Choice Award. Built the Flutter live map of high-risk areas from approved user reports with text-to-speech alerts, and developed the Next.js web app and landing page deployed on Vercel.",
   },
@@ -53,36 +56,58 @@ const projects = [
 export default function Home() {
   return (
     <>
-      <RevealSection delay={120}>
-        <section className="section">
-          <h2 className="section-heading">
-            Experience
-          </h2>
-          <ul className="list">
-            {experience.map((e, i) => (
-              <li key={i} className="item">
-                <div className="item__row">
-                  <p className="item__title">{e.title}</p>
-                  <p className="item__meta">{e.meta}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </RevealSection>
+      <section className="hero">
+        <h1 className="hero__name">
+          <span>Danny</span> <span>Le</span>
+        </h1>
+        <div className="hero__foot">
+          <div className="hero__links">
+            <a href="/MyResume.pdf" target="_blank" rel="noopener noreferrer" className="link">Resume</a>
+            <a href="https://github.com/danny-tle" target="_blank" rel="noopener noreferrer" className="link">GitHub</a>
+            <a href="https://www.linkedin.com/in/dannyle4/" target="_blank" rel="noopener noreferrer" className="link">LinkedIn</a>
+          </div>
+          <a href="#experience" className="scroll-cue">
+            <span className="scroll-cue__square" aria-hidden="true" />
+            scroll
+          </a>
+        </div>
+      </section>
 
-      <RevealSection delay={240}>
-        <section className="section">
-          <h2 className="section-heading">
-            Personal Projects
-          </h2>
-          <ProjectList projects={projects} />
+      <div className="content">
+        <section className="section" id="experience">
+          <RevealSection className="section__label">
+            <h2 className="section-heading">
+              <span className="marker marker--red" aria-hidden="true" />
+              Experience
+            </h2>
+          </RevealSection>
+          <RevealSection delay={100}>
+            <ul className="list">
+              {experience.map((e, i) => (
+                <li key={i} className="row">
+                  <p className="row__when">{e.when}</p>
+                  <div>
+                    <p className="row__title">{e.title}</p>
+                    <p className="row__meta">{e.meta}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </RevealSection>
         </section>
-      </RevealSection>
 
-      <RevealSection delay={360}>
+        <section className="section" id="projects">
+          <RevealSection className="section__label">
+            <h2 className="section-heading">
+              <span className="marker marker--green" aria-hidden="true" />
+              Personal Projects
+            </h2>
+          </RevealSection>
+          <ProjectCards projects={projects} />
+        </section>
+
         <SiteFooter />
-      </RevealSection>
+      </div>
     </>
   );
 }

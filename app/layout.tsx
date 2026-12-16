@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Radio_Canada } from "next/font/google";
 import "./globals.css";
-import Snow from "@/components/Rain";
+import CardField from "@/components/CardField";
 import SiteHeader from "@/components/SiteHeader";
 
 const radio = Radio_Canada({
@@ -25,12 +25,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${radio.className} min-h-screen`}>
-        <Snow />
-        <div className="column">
-          {/* The header lives in the layout so the nav pill can glide between pages */}
-          <SiteHeader />
-          <main>{children}</main>
-        </div>
+        <CardField />
+        {/* The header lives in the layout so the nav pill can glide between pages */}
+        <SiteHeader />
+        <main>{children}</main>
       </body>
     </html>
   );

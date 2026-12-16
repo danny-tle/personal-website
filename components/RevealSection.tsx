@@ -7,13 +7,15 @@ interface RevealSectionProps {
   /** extra delay in ms once the element scrolls into view */
   delay?: number;
   className?: string;
+  /** swing in like a card settling into place */
+  card?: boolean;
 }
 
 /**
  * Fades, lifts and un-blurs its children the first time they scroll into view.
  * Reduced-motion users get the content immediately (handled in globals.css).
  */
-export default function RevealSection({ children, delay = 0, className = "" }: RevealSectionProps) {
+export default function RevealSection({ children, delay = 0, className = "", card = false }: RevealSectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -40,7 +42,7 @@ export default function RevealSection({ children, delay = 0, className = "" }: R
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+      className={`reveal ${card ? "reveal--card" : ""} ${visible ? "is-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
