@@ -63,6 +63,21 @@ export default function Home() {
           </h2>
 
           <div className="section-body space-y-8">
+            {/* WeNav */}
+            <div>
+              <p className="project-title">WeNav</p>
+              <p className="project-tech">
+                Flutter, Dart, Next.js, React, TypeScript, Vercel
+              </p>
+              <p className="project-desc">
+                Safety-focused walking app connecting users with caregivers, built as a
+                multi-semester capstone with a 5-person team and winner of the Sandia
+                Choice Award. Built the Flutter live map of high-risk areas from approved
+                user reports with text-to-speech alerts, and developed the Next.js web app
+                and landing page deployed on Vercel.
+              </p>
+            </div>
+
             {/* Manual Driving Simulator */}
             <div>
               <p className="project-title">Manual Driving Simulator</p>
