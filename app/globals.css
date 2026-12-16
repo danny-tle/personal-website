@@ -753,13 +753,18 @@ a {
 }
 
 .section {
-    scroll-margin-top: 4rem;
+    scroll-margin-top: 0;
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
     max-width: var(--wide);
     margin: 0 auto;
-    padding: clamp(3rem, 9vh, 5rem) var(--edge) 0;
+    padding: clamp(6rem, 15vh, 9rem) var(--edge) 0;
+}
+
+/* the last section needs room before the hills */
+.section:last-of-type {
+    padding-bottom: clamp(3rem, 8vh, 5rem);
 }
 
 @media (min-width: 900px) {
@@ -918,6 +923,26 @@ a {
     background: var(--g-5);
     color: var(--white);
     border-color: var(--g-5);
+}
+
+.pcard-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pcard__ext {
+    display: inline-block;
+    font-size: 0.8em;
+    opacity: 0.6;
+    transition: transform 400ms var(--ease), opacity 300ms var(--ease);
+}
+
+.pcard-link:hover .pcard__ext {
+    opacity: 1;
+    transform: translate(2px, -2px);
 }
 
 .pcard--dark .pcard__desc {

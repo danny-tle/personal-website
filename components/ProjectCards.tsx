@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import RevealSection from "@/components/RevealSection";
 
-export type Project = { title: string; tech: string; desc: string; award?: string; featured?: boolean };
+export type Project = { title: string; tech: string; desc: string; award?: string; featured?: boolean; href?: string };
 
 /** A project card that tilts in 3D toward the cursor. */
 function Card({ p }: { p: Project }) {
@@ -27,7 +27,7 @@ function Card({ p }: { p: Project }) {
     ref.current?.style.setProperty("--ry", "0deg");
   };
 
-  return (
+  const card = (
     <article
       ref={ref}
       className={`pcard ${p.featured ? "pcard--dark" : ""} ${hovering ? "is-hovering" : ""}`}
@@ -37,7 +37,10 @@ function Card({ p }: { p: Project }) {
     >
       <div className="pcard__top">
         <div>
-          <h3 className="pcard__title">{p.title}</h3>
+          <h3 className="pcard__title">
+            {p.title}
+            {p.href && <span className="pcard__ext" aria-hidden="true"> ↗</span>}
+          </h3>
           {p.award && <p className="pcard__award">{p.award}</p>}
         </div>
         <span className="pcard__square" aria-hidden="true" />
@@ -45,6 +48,14 @@ function Card({ p }: { p: Project }) {
       <p className="pcard__desc">{p.desc}</p>
       <p className="pcard__tech">{p.tech}</p>
     </article>
+  );
+
+  return p.href ? (
+    <a href={p.href} target="_blank" rel="noopener noreferrer" className="pcard-link" aria-label={`${p.title} (opens in a new tab)`}>
+      {card}
+    </a>
+  ) : (
+    card
   );
 }
 

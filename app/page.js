@@ -29,6 +29,7 @@ const projects = [
     title: "WeNav",
     award: "Sandia Choice Award",
     featured: true,
+    href: "https://wenav.company",
     tech: "Flutter, Dart, Next.js, React, TypeScript, Vercel",
     desc: "Safety-focused walking app connecting users with caregivers, built as a multi-semester capstone with a 5-person team and winner of the Sandia Choice Award. Built the Flutter live map of high-risk areas from approved user reports with text-to-speech alerts, and developed the Next.js web app and landing page deployed on Vercel.",
   },
